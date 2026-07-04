@@ -70,8 +70,28 @@ npm run compile        # typecheck + bundle
 npm run package        # produces cursor-cost-estimator.vsix (needs Node 20+ for vsce)
 ```
 
-Only `npm run package` needs Node 20+ (a `vsce`/undici requirement); the
-extension itself targets the Node bundled with Cursor.
+## Development
+
+```bash
+npm install
+npm run deploy    # typecheck + bundle + package + install into Cursor (one shot)
+```
+
+Then run `Developer: Reload Window` in Cursor to load the new build. Other scripts:
+
+- `npm run watch` — rebuild on change.
+- `npm run typecheck` — types only.
+- `npm run package` — build the `.vsix` (works on Node 18+; a shim handles the
+  `vsce` Node-20 requirement automatically).
+
+### Releasing
+
+CI attaches the `.vsix` to a GitHub release when you push a version tag:
+
+```bash
+npm version patch     # bumps package.json + creates a git tag
+git push --follow-tags
+```
 
 ## Settings
 

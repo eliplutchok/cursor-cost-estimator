@@ -53,9 +53,11 @@
   "scripts": {
     "build": "node esbuild.js",
     "watch": "node esbuild.js --watch",
-    "compile": "tsc --noEmit && node esbuild.js",
     "typecheck": "tsc --noEmit",
-    "package": "npx @vscode/vsce package --no-dependencies -o cursor-cost-estimator.vsix"
+    "compile": "tsc --noEmit && node esbuild.js",
+    "package": "node --require ./scripts/vsce-shim.cjs ./node_modules/@vscode/vsce/vsce package --no-dependencies --allow-missing-repository -o cursor-cost-estimator.vsix",
+    "install-extension": "node scripts/install-extension.cjs",
+    "deploy": "npm run compile && npm run package && npm run install-extension"
   },
   "dependencies": {
     "js-tiktoken": "^1.0.15"
@@ -63,6 +65,7 @@
   "devDependencies": {
     "@types/node": "^20.11.0",
     "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.32.0",
     "esbuild": "^0.24.0",
     "typescript": "^5.4.0"
   }
