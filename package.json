@@ -1,0 +1,69 @@
+{
+  "name": "cursor-cost-estimator",
+  "displayName": "Cursor Cost Estimator",
+  "description": "Shows a lower-bound cost estimate before you send a chat message and the estimated cost after each agent turn, read entirely from Cursor's local state. Fully local, no login.",
+  "version": "0.2.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "cursor",
+    "cost",
+    "tokens",
+    "usage",
+    "pricing"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "cursorCostEstimator.resetConversationTotal",
+        "title": "Cost Estimator: Reset Active Conversation Total"
+      },
+      {
+        "command": "cursorCostEstimator.showDetails",
+        "title": "Cost Estimator: Show Cost Details"
+      }
+    ],
+    "configuration": {
+      "title": "Cursor Cost Estimator",
+      "properties": {
+        "cursorCostEstimator.pollIntervalMs": {
+          "type": "number",
+          "default": 2000,
+          "minimum": 500,
+          "description": "How often (ms) to poll Cursor's local state for context and turn changes."
+        },
+        "cursorCostEstimator.includeTeamsTokenRate": {
+          "type": "boolean",
+          "default": false,
+          "description": "Add the Teams-plan Cursor Token Rate ($0.25 per million tokens) on top of model API pricing."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "compile": "tsc --noEmit && node esbuild.js",
+    "typecheck": "tsc --noEmit",
+    "package": "npx @vscode/vsce package --no-dependencies -o cursor-cost-estimator.vsix"
+  },
+  "dependencies": {
+    "js-tiktoken": "^1.0.15"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.4.0"
+  }
+}
